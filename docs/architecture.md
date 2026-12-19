@@ -98,10 +98,10 @@ On an `e2-micro` instance with 1.0 GB of RAM and a 10 GB boot disk, memory spike
 | Container / Process | Baseline RAM | Hard Limit (`mem_limit`) | Role |
 | :--- | :--- | :--- | :--- |
 | **Host Debian OS + Kernel** | ~100 MB – 140 MB | N/A | Core OS, networking, `systemd`, `tailscaled`, Docker daemon |
-| **Cloudflare Tunnel (`cloudflared`)** | ~15 MB – 25 MB | 100 MB | Encrypted outbound ingress proxy for Grafana & OTLP |
-| **OpenTelemetry Collector Contrib** | ~40 MB – 60 MB | 250 MB | OTLP gRPC/HTTP receiver, `memory_limiter`, batcher, PRW exporter |
-| **VictoriaMetrics** | ~35 MB – 60 MB | 300 MB | Time-series storage engine, PromQL HTTP API |
-| **Grafana OSS** | ~80 MB – 120 MB | 300 MB | Web UI, dashboard rendering, query engine |
+| **Cloudflare Tunnel (`cloudflared`)** | ~15 MB – 25 MB | 64 MB | Encrypted outbound ingress proxy for Grafana & OTLP |
+| **OpenTelemetry Collector Contrib** | ~40 MB – 60 MB | 180 MB | OTLP gRPC/HTTP receiver, `memory_limiter`, batcher, PRW exporter |
+| **VictoriaMetrics** | ~35 MB – 60 MB | 180 MB | Time-series storage engine, PromQL HTTP API |
+| **Grafana OSS** | ~80 MB – 120 MB | 200 MB | Web UI, dashboard rendering, query engine |
 | **Buffer Headroom** | ~350 MB | N/A | Reserved for Linux page cache, ingestion bursts, and SSH sessions |
 
 ---

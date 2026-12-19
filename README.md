@@ -84,7 +84,7 @@ flowchart TB
 
 ### Stack Layers
 
-* **OpenTofu (`terraform/`)**: Provisions the `e2-micro` GCE instance, decoupled 20 GB `pd-standard` persistent disk, dedicated runtime service account, Google Secret Manager secret resources and IAM bindings, a GCS state bucket, and an IAP-only SSH firewall rule.
+* **OpenTofu (`terraform/`)**: Provisions the `e2-micro` GCE instance, decoupled 20 GB `pd-standard` persistent disk, dedicated runtime service account, Google Secret Manager secret resources and IAM bindings, a GCS state bucket, an IAP-only SSH firewall rule, and Cloud Monitoring alert policies.
 * **Ansible (`ansible/`)**: Formats and mounts `/mnt/disks/data`, installs Tailscale (with Tailscale SSH) and Docker CE, deploys the telemetry configuration files, and configures `telemetry-stack.service`.
 * **Telemetry Stack (`otel-collector/`)**: Runs `cloudflared`, `otel-collector-contrib` (`memory_limiter` + `batch` processors), `victoria-metrics` (`:8428`), and `grafana` (`:3000`) with strict container memory limits.
 
@@ -118,6 +118,7 @@ Before deploying, copy and customize the provided `.example` templates and repla
    - Replace `TF_STATE_BUCKET` with your globally-unique GCS bucket name (or pass `-backend-config="bucket=..."` during `tofu init`).
 2. **OpenTofu Variables (`terraform/terraform.tfvars.example` -> `terraform/terraform.tfvars`)**:
    - Copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars` and set `project_id`, `region`, `zone`, `tf_state_bucket_name`, `tunnel_secret_id`, and `grafana_secret_id`.
+   - Set `notification_channel_ids` to a list of existing Cloud Monitoring notification channel IDs (e.g., `projects/<project>/notificationChannels/<id>`), or leave it empty (`[]`) to deploy alert policies without notifications.
 3. **Ansible Inventory (`ansible/hosts.yaml.example` -> `ansible/hosts.yaml`)**:
    - Copy `ansible/hosts.yaml.example` to `ansible/hosts.yaml` and set `ansible_host` and `ansible_user`.
 4. **Ansible Group Vars (`ansible/group_vars/telemetry.yaml`)**:
