@@ -9,7 +9,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 100M
+          memory: 64M
     logging:
       driver: json-file
       options:
@@ -29,7 +29,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 250M
+          memory: 180M
     logging:
       driver: json-file
       options:
@@ -51,7 +51,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 300M
+          memory: 180M
     logging:
       driver: json-file
       options:
@@ -75,7 +75,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 300M
+          memory: 200M
     logging:
       driver: json-file
       options:
